@@ -1,0 +1,1352 @@
+{
+  "id": "cb52dcce-20cf-435e-a45d-b261dcd43a57",
+  "revision": 0,
+  "last_node_id": 82,
+  "last_link_id": 97,
+  "nodes": [
+    {
+      "id": 24,
+      "type": "LayerMask: LoadBiRefNetModel",
+      "pos": [
+        551.519775390625,
+        96.1496353149414
+      ],
+      "size": [
+        327.6000061035156,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "birefnet_model",
+          "name": "birefnet_model",
+          "type": "BIREFNET_MODEL",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerMask: LoadBiRefNetModel",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "BiRefNet-general-epoch_244.pth"
+      ],
+      "color": "rgba(27, 80, 119, 0.7)"
+    },
+    {
+      "id": 28,
+      "type": "BiRefNet_ModelLoader_Zho",
+      "pos": [
+        1432.447509765625,
+        75.28082275390625
+      ],
+      "size": [
+        380.46209716796875,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "birefnetmodel",
+          "name": "birefnetmodel",
+          "type": "BRNMODEL",
+          "slot_index": 0,
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BiRefNet_ModelLoader_Zho",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "BiRefNet-ep480.pth"
+      ]
+    },
+    {
+      "id": 29,
+      "type": "BiRefNet_Zho",
+      "pos": [
+        1843.1258544921875,
+        71.03966522216797
+      ],
+      "size": [
+        237.91258239746094,
+        80.11768341064453
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "birefnetmodel",
+          "name": "birefnetmodel",
+          "type": "BRNMODEL",
+          "link": 27
+        },
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            81
+          ]
+        },
+        {
+          "label": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BiRefNet_Zho",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 67,
+      "type": "LayerUtility: ImageCombineAlpha",
+      "pos": [
+        931.171142578125,
+        260.36395263671875
+      ],
+      "size": [
+        247.64999389648438,
+        46
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "link": 74
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 75
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageCombineAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 69,
+      "type": "LayerUtility: ImageCombineAlpha",
+      "pos": [
+        1438.708251953125,
+        210.1004180908203
+      ],
+      "size": [
+        247.64999389648438,
+        46
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "link": 84
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 79
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "links": [
+            90
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageCombineAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 58,
+      "type": "LayerUtility: ColorPicker",
+      "pos": [
+        546.5625,
+        -101.57485961914062
+      ],
+      "size": [
+        335.6825866699219,
+        121.08676147460938
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "links": [
+            71
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ColorPicker",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "#FFFFFF",
+        "HEX"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 68,
+      "type": "LayerUtility: ColorPicker",
+      "pos": [
+        1439.24560546875,
+        -104.8940658569336
+      ],
+      "size": [
+        354.79107666015625,
+        95.9699478149414
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ColorPicker",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "#FFFFFF",
+        "HEX"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 57,
+      "type": "LayerUtility: ColorPicker",
+      "pos": [
+        -315.71612548828125,
+        -119.178955078125
+      ],
+      "size": [
+        323.764404296875,
+        129.75453186035156
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ColorPicker",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "#FFFFFF",
+        "HEX"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 62,
+      "type": "SaveImage",
+      "pos": [
+        -303.13665771484375,
+        1103.218994140625
+      ],
+      "size": [
+        282.6904602050781,
+        352.48809814453125
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 64
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 61,
+      "type": "SaveImage",
+      "pos": [
+        -267.4493713378906,
+        764.2802734375
+      ],
+      "size": [
+        210,
+        282
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 63
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 77,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        29.042566299438477,
+        1100.60986328125
+      ],
+      "size": [
+        240.28408813476562,
+        359.2093811035156
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 91
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 93
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_epvll_00003_.png&type=temp&subfolder=&rand=0.7994065234677504"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_epvll_00004_.png&type=temp&subfolder=&rand=0.0707246782724057"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 78,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        962.68896484375,
+        1118.61376953125
+      ],
+      "size": [
+        240.28408813476562,
+        359.2093811035156
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 95
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 94
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gocbc_00005_.png&type=temp&subfolder=&rand=0.42885807080397553"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gocbc_00006_.png&type=temp&subfolder=&rand=0.7238548973565232"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 74,
+      "type": "SaveImage",
+      "pos": [
+        611.6061401367188,
+        1122.999755859375
+      ],
+      "size": [
+        282.6904602050781,
+        352.48809814453125
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 88
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 66,
+      "type": "LayerUtility: ImageRemoveAlpha",
+      "pos": [
+        929.9664306640625,
+        87.39957427978516
+      ],
+      "size": [
+        303.75,
+        102
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "link": 70
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "background_color",
+          "type": "STRING",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": 71
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "links": [
+            74,
+            87,
+            94
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageRemoveAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        true,
+        "#000000"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 79,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        1809.8292236328125,
+        1102.264404296875
+      ],
+      "size": [
+        240.28408813476562,
+        359.2093811035156
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 97
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 96
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_llejz_00003_.png&type=temp&subfolder=&rand=0.9414982277646805"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_llejz_00004_.png&type=temp&subfolder=&rand=0.9774920286273857"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 76,
+      "type": "SaveImage",
+      "pos": [
+        1485.6966552734375,
+        1103.7562255859375
+      ],
+      "size": [
+        282.6904602050781,
+        352.48809814453125
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 90
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 70,
+      "type": "LayerUtility: ImageRemoveAlpha",
+      "pos": [
+        1446.5875244140625,
+        329.6308288574219
+      ],
+      "size": [
+        303.75,
+        102
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "link": 81
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "background_color",
+          "type": "STRING",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": 82
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "links": [
+            84,
+            89,
+            96
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageRemoveAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        true,
+        "#000000"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 59,
+      "type": "LayerUtility: ImageRemoveAlpha",
+      "pos": [
+        -310.5610656738281,
+        73.09992980957031
+      ],
+      "size": [
+        303.75,
+        102
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "link": 56
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "background_color",
+          "type": "STRING",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": 57
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "links": [
+            60,
+            63,
+            93
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageRemoveAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        true,
+        "#000000"
+      ],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 60,
+      "type": "LayerUtility: ImageCombineAlpha",
+      "pos": [
+        -297.8751525878906,
+        428.5505676269531
+      ],
+      "size": [
+        247.64999389648438,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "RGB_image",
+          "type": "IMAGE",
+          "link": 60
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 61
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RGBA_image",
+          "type": "IMAGE",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: ImageCombineAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [],
+      "color": "rgba(38, 73, 116, 0.7)"
+    },
+    {
+      "id": 21,
+      "type": "InspyrenetRembg",
+      "pos": [
+        -308.2617492675781,
+        233.5914306640625
+      ],
+      "size": [
+        296.9854431152344,
+        133.91497802734375
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            56
+          ]
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": [
+            61
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InspyrenetRembg",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "default"
+      ]
+    },
+    {
+      "id": 80,
+      "type": "Note",
+      "pos": [
+        -1325.5831298828125,
+        -146.13742065429688
+      ],
+      "size": [
+        331.38763427734375,
+        116.8615493774414
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "Download more ComfyUI workflows here:\n\nhttps://diffused.to/Forum-ComfyUI-Workflows"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 73,
+      "type": "SaveImage",
+      "pos": [
+        647.5103149414062,
+        789.0864868164062
+      ],
+      "size": [
+        216.47189331054688,
+        282
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 87
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 75,
+      "type": "SaveImage",
+      "pos": [
+        1508.6802978515625,
+        758.65771484375
+      ],
+      "size": [
+        233.514892578125,
+        282
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 89
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 25,
+      "type": "LayerMask: BiRefNetUltraV2",
+      "pos": [
+        559.6921997070312,
+        225.060302734375
+      ],
+      "size": [
+        319.6828918457031,
+        327.3147888183594
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 68
+        },
+        {
+          "label": "birefnet_model",
+          "name": "birefnet_model",
+          "type": "BIREFNET_MODEL",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            70
+          ]
+        },
+        {
+          "label": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            75
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerMask: BiRefNetUltraV2",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "VITMatte",
+        4,
+        2,
+        0.01,
+        0.99,
+        false,
+        "cuda",
+        2
+      ],
+      "color": "rgba(27, 80, 119, 0.7)"
+    },
+    {
+      "id": 65,
+      "type": "LoadImage",
+      "pos": [
+        -904.083740234375,
+        -161.5373992919922
+      ],
+      "size": [
+        428.0516357421875,
+        693.2568969726562
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            67,
+            68,
+            69,
+            91,
+            95,
+            97
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "1.webp",
+        "image"
+      ]
+    },
+    {
+      "id": 82,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        -824.1480102539062,
+        732.8592529296875
+      ],
+      "size": [
+        256.0821533203125,
+        106.92295837402344
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "",
+        "showNav": true,
+        "showAllGraphs": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default",
+        "widget_ue_connectable": {}
+      }
+    }
+  ],
+  "links": [
+    [
+      27,
+      28,
+      0,
+      29,
+      0,
+      "BRNMODEL"
+    ],
+    [
+      47,
+      24,
+      0,
+      25,
+      1,
+      "BIREFNET_MODEL"
+    ],
+    [
+      56,
+      21,
+      0,
+      59,
+      0,
+      "IMAGE"
+    ],
+    [
+      57,
+      57,
+      0,
+      59,
+      2,
+      "STRING"
+    ],
+    [
+      60,
+      59,
+      0,
+      60,
+      0,
+      "IMAGE"
+    ],
+    [
+      61,
+      21,
+      1,
+      60,
+      1,
+      "MASK"
+    ],
+    [
+      63,
+      59,
+      0,
+      61,
+      0,
+      "IMAGE"
+    ],
+    [
+      64,
+      60,
+      0,
+      62,
+      0,
+      "IMAGE"
+    ],
+    [
+      67,
+      65,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      68,
+      65,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      65,
+      0,
+      29,
+      1,
+      "IMAGE"
+    ],
+    [
+      70,
+      25,
+      0,
+      66,
+      0,
+      "IMAGE"
+    ],
+    [
+      71,
+      58,
+      0,
+      66,
+      2,
+      "STRING"
+    ],
+    [
+      74,
+      66,
+      0,
+      67,
+      0,
+      "IMAGE"
+    ],
+    [
+      75,
+      25,
+      1,
+      67,
+      1,
+      "MASK"
+    ],
+    [
+      79,
+      29,
+      1,
+      69,
+      1,
+      "MASK"
+    ],
+    [
+      81,
+      29,
+      0,
+      70,
+      0,
+      "IMAGE"
+    ],
+    [
+      82,
+      68,
+      0,
+      70,
+      2,
+      "STRING"
+    ],
+    [
+      84,
+      70,
+      0,
+      69,
+      0,
+      "IMAGE"
+    ],
+    [
+      87,
+      66,
+      0,
+      73,
+      0,
+      "IMAGE"
+    ],
+    [
+      88,
+      67,
+      0,
+      74,
+      0,
+      "IMAGE"
+    ],
+    [
+      89,
+      70,
+      0,
+      75,
+      0,
+      "IMAGE"
+    ],
+    [
+      90,
+      69,
+      0,
+      76,
+      0,
+      "IMAGE"
+    ],
+    [
+      91,
+      65,
+      0,
+      77,
+      0,
+      "IMAGE"
+    ],
+    [
+      93,
+      59,
+      0,
+      77,
+      1,
+      "IMAGE"
+    ],
+    [
+      94,
+      66,
+      0,
+      78,
+      1,
+      "IMAGE"
+    ],
+    [
+      95,
+      65,
+      0,
+      78,
+      0,
+      "IMAGE"
+    ],
+    [
+      96,
+      70,
+      0,
+      79,
+      1,
+      "IMAGE"
+    ],
+    [
+      97,
+      65,
+      0,
+      79,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Model 1",
+      "bounding": [
+        -336.21026611328125,
+        -192.77894592285156,
+        671.8161010742188,
+        1685.368408203125
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Model 2",
+      "bounding": [
+        536.5626220703125,
+        -175.17489624023438,
+        707.1539916992188,
+        1665.8973388671875
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Model 3",
+      "bounding": [
+        1422.447509765625,
+        -178.4940643310547,
+        668.591064453125,
+        1654.9576416015625
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.3138428376721076,
+      "offset": [
+        2152.807424900435,
+        959.6199740463048
+      ]
+    },
+    "0246.VERSION": [
+      0,
+      0,
+      4
+    ],
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "frontendVersion": "1.23.4"
+  },
+  "version": 0.4
+}
